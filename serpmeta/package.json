@@ -1,0 +1,36 @@
+{
+  "name": "serpmeta",
+  "version": "1.0.0",
+  "description": "Estimate Google title tag and meta description pixel width, where they get cut with ..., and common problems (too long, missing keyword, repeated words). No dependencies.",
+  "main": "index.js",
+  "bin": {
+    "serpmeta": "./cli.js"
+  },
+  "files": [
+    "index.js",
+    "cli.js"
+  ],
+  "keywords": [
+    "seo",
+    "title-tag",
+    "meta-description",
+    "serp",
+    "pixel-width",
+    "snippet",
+    "truncation",
+    "google"
+  ],
+  "homepage": "https://qordjr2037-ctrl.github.io/web-launch-toolkit/title-meta-checker/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/qordjr2037-ctrl/web-launch-toolkit.git",
+    "directory": "serpmeta"
+  },
+  "bugs": {
+    "url": "https://github.com/qordjr2037-ctrl/web-launch-toolkit/issues"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=12"
+  }
+}
