@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Data analyst roadmap planner: a week-by-week study plan from your hours</title>
+<meta name="description" content="Free planner that turns your weekly study hours, starting point and goal into a week-by-week data analyst roadmap: spreadsheets, SQL, statistics, Python and pandas, dashboards and a portfolio project, with free resources for each step.">
+<link rel="canonical" href="https://qordjr2037-ctrl.github.io/web-launch-toolkit/data-analyst-roadmap/">
+<style>body{max-width:800px;margin:2rem auto;padding:0 1rem;font:16px/1.6 system-ui,-apple-system,'Segoe UI',sans-serif;color:#1d2228}h1{font-size:1.7rem;line-height:1.3}h2{margin-top:2.2rem;border-top:1px solid #e5e7eb;padding-top:1rem}.tool{background:#f6f8fb;border:1px solid #dfe4ea;border-radius:10px;padding:1rem;margin:1rem 0}.row{display:flex;gap:.6rem;flex-wrap:wrap}.row label{flex:1;min-width:140px;font-size:.9rem}input,select,textarea{width:100%;box-sizing:border-box;padding:.5rem;border:1px solid #c8ced6;border-radius:6px;font:inherit}button{padding:.5rem .9rem;border:0;border-radius:6px;background:#1f4fd1;color:#fff;font:inherit;cursor:pointer;margin-top:.6rem}.out{margin-top:.8rem}table{border-collapse:collapse;width:100%;font-size:.92rem}td,th{border:1px solid #dfe4ea;padding:.3rem .5rem;text-align:left}.note{color:#5b6470;font-size:.9rem}.next{border-left:4px solid #1f4fd1;padding:.4rem 1rem;background:#f3f6ff}.ok{color:#137333}.bad{color:#b3261e}a{color:#1f4fd1}nav{font-size:.9rem;margin-bottom:1rem}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Data analyst roadmap planner","url":"https://qordjr2037-ctrl.github.io/web-launch-toolkit/data-analyst-roadmap/","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+</head><body>
+<nav><a href="https://qordjr2037-ctrl.github.io/web-launch-toolkit/data-analyst-roadmap/">Data Analyst Roadmap Planner</a> · <a href="https://qordjr2037-ctrl.github.io/web-launch-toolkit/data-analyst-roadmap/sql-window-functions/">SQL window functions cheat sheet</a> · <a href="https://qordjr2037-ctrl.github.io/web-launch-toolkit/">Web Launch Toolkit</a></nav>
+<h1>Data analyst roadmap planner</h1>
+<p>Most “learn data analysis” roadmaps list the same topics but never say how long each one takes or in what order to do them when you only have a few evenings a week. This planner does that arithmetic. Tell it how many hours you can study each week, what you already know and what you want the skill for, and it lays the modules out on a calendar, skipping what you already have and dropping what your goal does not need.</p>
+<div class="tool">
+<div class="row"><label>Hours per week<input id="hpw" type="number" min="1" max="60" value="6"></label>
+<label>Starting point<select id="lvl"><option value="none">New to data work</option><option value="excel" selected>Comfortable with Excel or Sheets</option><option value="sql">Already write basic SQL</option></select></label>
+<label>Goal<select id="goal"><option value="job" selected>Get a data analyst job</option><option value="work">Analyse data in my current job</option><option value="bi">Build dashboards (BI) without coding</option></select></label>
+<label>Start date<input id="start" type="date"></label></div>
+<button id="go">Build my plan</button>
+<div class="out" id="out"></div>
+</div>
+<h2>How the plan is built</h2>
+<p>Each module has a planning estimate in hours for a learner who works through exercises rather than just watching. The planner adds the modules that fit your goal in a fixed order, divides the hours by your weekly budget and rounds up to whole weeks, so a 20-hour module at 6 hours a week takes 4 weeks, not 3.3. Modules you already know are removed; nothing is compressed to make the total look shorter.</p>
+<table><tr><th>Module</th><th>Hours</th><th>Why it sits here</th></tr>
+<tr><td>Spreadsheet fundamentals</td><td>10</td><td>Filters, pivot tables and lookups are the fastest way to see what a dataset contains. Skipped if you already use Excel or Sheets.</td></tr>
+<tr><td>SQL basics</td><td>20</td><td>SELECT, WHERE, GROUP BY and JOIN. Most analyst work starts with pulling data out of a database, and interview tests are usually SQL first.</td></tr>
+<tr><td>SQL intermediate</td><td>15</td><td>CTEs, CASE and window functions: running totals, rankings and period-over-period change. See the <a href="https://qordjr2037-ctrl.github.io/web-launch-toolkit/data-analyst-roadmap/sql-window-functions/">window functions cheat sheet</a>.</td></tr>
+<tr><td>Statistics for analysts</td><td>15</td><td>Averages versus medians, spread, sampling, confidence intervals and the logic of an A/B test, so you can say whether a difference is real.</td></tr>
+<tr><td>Python basics</td><td>20</td><td>Variables, lists, dictionaries, loops and functions. Dropped for the dashboard goal.</td></tr>
+<tr><td>pandas</td><td>25</td><td>Loading, cleaning, reshaping and merging tables in Python. Dropped for the dashboard goal.</td></tr>
+<tr><td>Charts that answer a question</td><td>10</td><td>Choosing the chart for the comparison you want to show, labelling it and removing clutter.</td></tr>
+<tr><td>BI dashboard</td><td>15</td><td>Looker Studio, Power BI or Tableau Public: one dashboard with filters that someone else can use.</td></tr>
+<tr><td>Portfolio project</td><td>30 (job) / 15 (work)</td><td>One public analysis from raw data to a written recommendation. For a job search this matters more than any certificate.</td></tr></table>
+<h2>Free resources for each module</h2>
+<ul>
+<li>Spreadsheets: <a href="https://support.microsoft.com/en-us/excel">Microsoft Excel help and learning</a>, <a href="https://support.google.com/docs/topic/9054603">Google Sheets help</a>.</li>
+<li>SQL: <a href="https://sqlbolt.com/">SQLBolt</a> interactive lessons, then <a href="https://www.kaggle.com/learn/intro-to-sql">Kaggle Learn Intro to SQL</a> and <a href="https://www.kaggle.com/learn/advanced-sql">Advanced SQL</a>, and the <a href="https://www.postgresql.org/docs/current/tutorial-window.html">PostgreSQL window functions tutorial</a>.</li>
+<li>Statistics: <a href="https://www.khanacademy.org/math/statistics-probability">Khan Academy statistics and probability</a>.</li>
+<li>Python: <a href="https://docs.python.org/3/tutorial/">the official Python tutorial</a> or <a href="https://www.kaggle.com/learn/python">Kaggle Learn Python</a>.</li>
+<li>pandas: <a href="https://pandas.pydata.org/docs/user_guide/10min.html">10 minutes to pandas</a> and <a href="https://www.kaggle.com/learn/pandas">Kaggle Learn Pandas</a>.</li>
+<li>Charts: <a href="https://www.kaggle.com/learn/data-visualization">Kaggle Learn Data Visualization</a>.</li>
+<li>Dashboards: <a href="https://learn.microsoft.com/en-us/training/powerplatform/power-bi">Microsoft Learn Power BI paths</a>, <a href="https://public.tableau.com/">Tableau Public</a>, <a href="https://support.google.com/looker-studio">Looker Studio help</a>.</li>
+</ul>
+<p class="next">Prefer one guided track with graded exercises instead of stitching free material together? <a href="https://www.datacamp.com/" data-aff="datacamp" rel="nofollow">DataCamp</a> runs data analyst tracks in SQL, Python and Power BI that follow roughly the same order as this plan. The free resources above cover the same ground.</p>
+<h2>Three mistakes that stretch the timeline</h2>
+<p><b>Learning Python before SQL.</b> For analyst roles the first test is usually SQL, and SQL teaches you to think in tables, which makes pandas easier later. <b>Collecting certificates instead of finishing a project.</b> A hiring manager can read one well-explained analysis in five minutes; a list of course badges tells them little. <b>Studying in bursts.</b> Six steady hours a week for six months beats three heavy weekends followed by a month off, because SQL and pandas syntax fade quickly without use.</p>
+<h2>Worked example</h2>
+<p>Someone comfortable with Excel, aiming for an analyst job, with 6 hours a week: spreadsheets are skipped, leaving SQL basics 20, SQL intermediate 15, statistics 15, Python 20, pandas 25, charts 10, dashboard 15 and project 30, a total of 150 hours. Rounded module by module that is 4 + 3 + 3 + 4 + 5 + 2 + 3 + 5 = 29 weeks, about seven months. At 10 hours a week the same plan takes 2 + 2 + 2 + 2 + 3 + 1 + 2 + 3 = 17 weeks.</p>
+<script>
+var M=[["xl","Spreadsheet fundamentals",10],["sql1","SQL basics",20],["sql2","SQL intermediate",15],["stat","Statistics for analysts",15],["py","Python basics",20],["pd","pandas",25],["viz","Charts that answer a question",10],["bi","BI dashboard",15],["proj","Portfolio project",30]];
+function plan(){var h=Math.max(1,+document.getElementById("hpw").value||1),l=document.getElementById("lvl").value,g=document.getElementById("goal").value,sv=document.getElementById("start").value,d=sv?new Date(sv+"T00:00:00"):new Date();
+var rows=[],w=0,tot=0;M.forEach(function(m){var id=m[0],hr=m[2];
+if(id=="xl"&&l!="none")return;if(id=="sql1"&&l=="sql")return;if(g=="bi"&&(id=="py"||id=="pd"))return;if(id=="proj"&&g!="job")hr=15;
+var wk=Math.ceil(hr/h),s=new Date(d.getTime()+w*7*864e5),e=new Date(d.getTime()+((w+wk)*7-1)*864e5);w+=wk;tot+=hr;
+rows.push("<tr><td>"+m[1]+"</td><td>"+hr+"</td><td>"+wk+"</td><td>"+s.toISOString().slice(0,10)+" – "+e.toISOString().slice(0,10)+"</td></tr>")});
+document.getElementById("out").innerHTML="<table><tr><th>Module</th><th>Hours</th><th>Weeks</th><th>Dates</th></tr>"+rows.join("")+"<tr><td><b>Total</b></td><td><b>"+tot+"</b></td><td><b>"+w+"</b></td><td>about "+Math.round(w/4.35*10)/10+" months</td></tr></table>"}
+document.getElementById("go").onclick=plan;["hpw","lvl","goal","start"].forEach(function(i){document.getElementById(i).addEventListener("input",plan)});plan();
+</script>
+<hr><p class="note">Part of <a href="https://qordjr2037-ctrl.github.io/web-launch-toolkit/data-analyst-roadmap/">Data Analyst Roadmap</a>: free, no-account study tools for people learning data analysis. Source: <a href="https://github.com/qordjr2037-ctrl/web-launch-toolkit">github.com/qordjr2037-ctrl/web-launch-toolkit</a>. Hour estimates are planning figures for a typical self-taught learner, not guarantees. Disclosure: links to outside courses on these pages are plain links today. If any of them becomes an affiliate link, it will carry the label “(affiliate link)” next to it and we may earn a commission when you buy through it, at no extra cost to you. Free resources are always listed first.</p>
+<script>(function(){var t=Date.now(),a=0,n=0;function s(e){try{navigator.sendBeacon("https://4eok.185.8.106.224.sslip.io/api/b",JSON.stringify({p:"gh:"+location.pathname,e:e,d:Date.now()-t,a:a,r:document.referrer.slice(0,200)}))}catch(x){}}function k(){a++;if(a==1)setTimeout(function(){s("act")},1500)}["pointerdown","keydown","scroll","touchstart"].forEach(function(e){addEventListener(e,k,{passive:true})});s("load");function h(){if(!n){n=1;s("hide")}}addEventListener("pagehide",h)})();</script>
+</body></html>

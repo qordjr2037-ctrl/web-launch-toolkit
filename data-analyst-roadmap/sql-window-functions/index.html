@@ -1,0 +1,65 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SQL window functions cheat sheet with worked results</title>
+<meta name="description" content="SQL window functions explained on one six-row table with the exact output of each query: running totals, ROW_NUMBER vs RANK vs DENSE_RANK, LAG and LEAD, moving averages, share of total, top-N per group, and the frame defaults that cause wrong answers.">
+<link rel="canonical" href="https://qordjr2037-ctrl.github.io/web-launch-toolkit/data-analyst-roadmap/sql-window-functions/">
+<style>body{max-width:800px;margin:2rem auto;padding:0 1rem;font:16px/1.6 system-ui,-apple-system,'Segoe UI',sans-serif;color:#1d2228}h1{font-size:1.7rem;line-height:1.3}h2{margin-top:2.2rem;border-top:1px solid #e5e7eb;padding-top:1rem}.tool{background:#f6f8fb;border:1px solid #dfe4ea;border-radius:10px;padding:1rem;margin:1rem 0}.row{display:flex;gap:.6rem;flex-wrap:wrap}.row label{flex:1;min-width:140px;font-size:.9rem}input,select,textarea{width:100%;box-sizing:border-box;padding:.5rem;border:1px solid #c8ced6;border-radius:6px;font:inherit}button{padding:.5rem .9rem;border:0;border-radius:6px;background:#1f4fd1;color:#fff;font:inherit;cursor:pointer;margin-top:.6rem}.out{margin-top:.8rem}table{border-collapse:collapse;width:100%;font-size:.92rem}td,th{border:1px solid #dfe4ea;padding:.3rem .5rem;text-align:left}.note{color:#5b6470;font-size:.9rem}.next{border-left:4px solid #1f4fd1;padding:.4rem 1rem;background:#f3f6ff}.ok{color:#137333}.bad{color:#b3261e}a{color:#1f4fd1}nav{font-size:.9rem;margin-bottom:1rem}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"SQL window functions cheat sheet with worked results","url":"https://qordjr2037-ctrl.github.io/web-launch-toolkit/data-analyst-roadmap/sql-window-functions/"}</script>
+</head><body>
+<nav><a href="https://qordjr2037-ctrl.github.io/web-launch-toolkit/data-analyst-roadmap/">Data Analyst Roadmap Planner</a> · <a href="https://qordjr2037-ctrl.github.io/web-launch-toolkit/data-analyst-roadmap/sql-window-functions/">SQL window functions cheat sheet</a> · <a href="https://qordjr2037-ctrl.github.io/web-launch-toolkit/">Web Launch Toolkit</a></nav>
+<h1>SQL window functions cheat sheet, with the output of every query</h1>
+<p>Window functions compute a value for each row from a group of related rows without collapsing them the way GROUP BY does. Every example below runs on the same six-row table, and the result is printed under each query so you can check your own database gives the same answer. The syntax works in PostgreSQL, MySQL 8+, SQLite 3.25+, SQL Server, BigQuery, Snowflake and DuckDB unless noted.</p>
+<h2>The sample table: sales</h2>
+<table><tr><th>region</th><th>month</th><th>amount</th></tr><tr><td>East</td><td>2026-01</td><td>100</td></tr><tr><td>East</td><td>2026-02</td><td>150</td></tr><tr><td>East</td><td>2026-03</td><td>120</td></tr><tr><td>West</td><td>2026-01</td><td>80</td></tr><tr><td>West</td><td>2026-02</td><td>80</td></tr><tr><td>West</td><td>2026-03</td><td>200</td></tr></table>
+<h2>1. Running total per group</h2>
+<pre>SELECT region, month, amount,
+       SUM(amount) OVER (PARTITION BY region ORDER BY month) AS running_total
+FROM sales;</pre>
+<table><tr><th>region</th><th>month</th><th>amount</th><th>running_total</th></tr><tr><td>East</td><td>2026-01</td><td>100</td><td>100</td></tr><tr><td>East</td><td>2026-02</td><td>150</td><td>250</td></tr><tr><td>East</td><td>2026-03</td><td>120</td><td>370</td></tr><tr><td>West</td><td>2026-01</td><td>80</td><td>80</td></tr><tr><td>West</td><td>2026-02</td><td>80</td><td>160</td></tr><tr><td>West</td><td>2026-03</td><td>200</td><td>360</td></tr></table>
+<p>PARTITION BY restarts the calculation for each region; ORDER BY makes it cumulative. Without ORDER BY every row would show the region total.</p>
+<h2>2. ROW_NUMBER, RANK and DENSE_RANK</h2>
+<pre>SELECT region, month, amount,
+       ROW_NUMBER() OVER w AS row_number,
+       RANK()       OVER w AS rank,
+       DENSE_RANK() OVER w AS dense_rank
+FROM sales
+WINDOW w AS (PARTITION BY region ORDER BY amount DESC);</pre>
+<table><tr><th>region</th><th>month</th><th>amount</th><th>row_number</th><th>rank</th><th>dense_rank</th></tr><tr><td>East</td><td>2026-02</td><td>150</td><td>1</td><td>1</td><td>1</td></tr><tr><td>East</td><td>2026-03</td><td>120</td><td>2</td><td>2</td><td>2</td></tr><tr><td>East</td><td>2026-01</td><td>100</td><td>3</td><td>3</td><td>3</td></tr><tr><td>West</td><td>2026-03</td><td>200</td><td>1</td><td>1</td><td>1</td></tr><tr><td>West</td><td>2026-01</td><td>80</td><td>2</td><td>2</td><td>2</td></tr><tr><td>West</td><td>2026-02</td><td>80</td><td>3</td><td>2</td><td>2</td></tr></table>
+<p>The two West rows of 80 are tied. ROW_NUMBER still gives them different numbers (which one gets 2 is not guaranteed unless you add a tie-breaker such as <code>ORDER BY amount DESC, month</code>). RANK gives both 2 and would skip to 4 for the next row; DENSE_RANK gives both 2 and continues with 3. The named WINDOW clause is not available in SQL Server or Snowflake; repeat the OVER (...) there instead.</p>
+<h2>3. Change from the previous period with LAG</h2>
+<pre>SELECT region, month, amount,
+       LAG(amount) OVER (PARTITION BY region ORDER BY month) AS prev_amount,
+       amount - LAG(amount) OVER (PARTITION BY region ORDER BY month) AS change
+FROM sales;</pre>
+<table><tr><th>region</th><th>month</th><th>amount</th><th>prev_amount</th><th>change</th></tr><tr><td>East</td><td>2026-01</td><td>100</td><td>NULL</td><td>NULL</td></tr><tr><td>East</td><td>2026-02</td><td>150</td><td>100</td><td>50</td></tr><tr><td>East</td><td>2026-03</td><td>120</td><td>150</td><td>-30</td></tr><tr><td>West</td><td>2026-01</td><td>80</td><td>NULL</td><td>NULL</td></tr><tr><td>West</td><td>2026-02</td><td>80</td><td>80</td><td>0</td></tr><tr><td>West</td><td>2026-03</td><td>200</td><td>80</td><td>120</td></tr></table>
+<p>LEAD looks forward instead of back. Both accept an offset and a default: <code>LAG(amount, 1, 0)</code> returns 0 instead of NULL on the first row.</p>
+<h2>4. Two-month moving average with an explicit frame</h2>
+<pre>SELECT region, month, amount,
+       AVG(amount) OVER (PARTITION BY region ORDER BY month
+                         ROWS BETWEEN 1 PRECEDING AND CURRENT ROW) AS avg_2m
+FROM sales;</pre>
+<table><tr><th>region</th><th>month</th><th>amount</th><th>avg_2m</th></tr><tr><td>East</td><td>2026-01</td><td>100</td><td>100</td></tr><tr><td>East</td><td>2026-02</td><td>150</td><td>125</td></tr><tr><td>East</td><td>2026-03</td><td>120</td><td>135</td></tr><tr><td>West</td><td>2026-01</td><td>80</td><td>80</td></tr><tr><td>West</td><td>2026-02</td><td>80</td><td>80</td></tr><tr><td>West</td><td>2026-03</td><td>200</td><td>140</td></tr></table>
+<h2>5. Share of the group total</h2>
+<pre>SELECT region, month, amount,
+       ROUND(100.0 * amount / SUM(amount) OVER (PARTITION BY region), 1) AS pct_of_region
+FROM sales;</pre>
+<table><tr><th>region</th><th>month</th><th>amount</th><th>pct_of_region</th></tr><tr><td>East</td><td>2026-01</td><td>100</td><td>27.0</td></tr><tr><td>East</td><td>2026-02</td><td>150</td><td>40.5</td></tr><tr><td>East</td><td>2026-03</td><td>120</td><td>32.4</td></tr><tr><td>West</td><td>2026-01</td><td>80</td><td>22.2</td></tr><tr><td>West</td><td>2026-02</td><td>80</td><td>22.2</td></tr><tr><td>West</td><td>2026-03</td><td>200</td><td>55.6</td></tr></table>
+<p>Write <code>100.0</code>, not <code>100</code>: with integer columns several databases do integer division and return 0.</p>
+<h2>6. Top row per group</h2>
+<pre>WITH ranked AS (
+  SELECT region, month, amount,
+         ROW_NUMBER() OVER (PARTITION BY region ORDER BY amount DESC, month) AS rn
+  FROM sales
+)
+SELECT region, month, amount FROM ranked WHERE rn = 1;</pre>
+<table><tr><th>region</th><th>month</th><th>amount</th></tr><tr><td>East</td><td>2026-02</td><td>150</td></tr><tr><td>West</td><td>2026-03</td><td>200</td></tr></table>
+<p>You cannot put a window function in WHERE, because WHERE runs before windows are computed. Wrap it in a CTE or subquery as above. BigQuery, Snowflake, DuckDB and Databricks also accept <code>QUALIFY rn = 1</code> directly after FROM/WHERE; PostgreSQL, MySQL and SQL Server do not.</p>
+<h2>The frame default that causes wrong answers</h2>
+<p>When a window has ORDER BY but no frame clause, the default frame is <code>RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW</code>. Two consequences catch people out:</p>
+<ul><li><b>Ties share a running total.</b> RANGE treats rows with the same ORDER BY value as peers, so if West had ordered by amount instead of month, both 80 rows would show 160, not 80 and 160. Use <code>ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW</code> when you want a strict row-by-row sum.</li>
+<li><b>LAST_VALUE returns the current row.</b> Because the frame stops at the current row, <code>LAST_VALUE(amount) OVER (PARTITION BY region ORDER BY month)</code> just echoes each row's amount. Add <code>ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING</code> to get the true last value of the partition (120 for East, 200 for West).</li></ul>
+<h2>Quick reference</h2>
+<table><tr><th>Function</th><th>Returns</th><th>Typical use</th></tr><tr><td>ROW_NUMBER()</td><td>1, 2, 3 … with no ties</td><td>deduplicate, top-N per group</td></tr><tr><td>RANK()</td><td>ties share a number, gaps after</td><td>leaderboards</td></tr><tr><td>DENSE_RANK()</td><td>ties share a number, no gaps</td><td>“second highest” questions</td></tr><tr><td>NTILE(n)</td><td>bucket number 1 to n</td><td>quartiles, deciles</td></tr><tr><td>LAG / LEAD</td><td>value from an earlier / later row</td><td>period-over-period change</td></tr><tr><td>FIRST_VALUE / LAST_VALUE</td><td>first / last value in the frame</td><td>compare to the start of a period</td></tr><tr><td>SUM / AVG / COUNT … OVER</td><td>aggregate over the window</td><td>running totals, moving averages, share of total</td></tr></table>
+<p class="next">Planning what to learn after SQL? The <a href="https://qordjr2037-ctrl.github.io/web-launch-toolkit/data-analyst-roadmap/">data analyst roadmap planner</a> turns your weekly hours into a dated study plan.</p>
+<hr><p class="note">Part of <a href="https://qordjr2037-ctrl.github.io/web-launch-toolkit/data-analyst-roadmap/">Data Analyst Roadmap</a>: free, no-account study tools for people learning data analysis. Source: <a href="https://github.com/qordjr2037-ctrl/web-launch-toolkit">github.com/qordjr2037-ctrl/web-launch-toolkit</a>. Hour estimates are planning figures for a typical self-taught learner, not guarantees. Disclosure: links to outside courses on these pages are plain links today. If any of them becomes an affiliate link, it will carry the label “(affiliate link)” next to it and we may earn a commission when you buy through it, at no extra cost to you. Free resources are always listed first.</p>
+<script>(function(){var t=Date.now(),a=0,n=0;function s(e){try{navigator.sendBeacon("https://4eok.185.8.106.224.sslip.io/api/b",JSON.stringify({p:"gh:"+location.pathname,e:e,d:Date.now()-t,a:a,r:document.referrer.slice(0,200)}))}catch(x){}}function k(){a++;if(a==1)setTimeout(function(){s("act")},1500)}["pointerdown","keydown","scroll","touchstart"].forEach(function(e){addEventListener(e,k,{passive:true})});s("load");function h(){if(!n){n=1;s("hide")}}addEventListener("pagehide",h)})();</script>
+</body></html>
