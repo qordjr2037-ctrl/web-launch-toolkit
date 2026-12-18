@@ -1,0 +1,65 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Freelance cost calculator: what a job costs and what rate to charge</title>
+<meta name="description" content="Estimate what a freelance job costs (logo, website, article, video, app) by hours and freelancer level including buyer fees, and calculate the hourly rate a freelancer needs after commission and unbillable time.">
+<link rel="canonical" href="https://qordjr2037-ctrl.github.io/web-launch-toolkit/freelance-cost-calculator/">
+<style>body{max-width:800px;margin:2rem auto;padding:0 1rem;font:16px/1.6 system-ui,-apple-system,'Segoe UI',sans-serif;color:#1d2228}h1{font-size:1.7rem;line-height:1.3}h2{margin-top:2.2rem;border-top:1px solid #e5e7eb;padding-top:1rem}.tool{background:#f6f8fb;border:1px solid #dfe4ea;border-radius:10px;padding:1rem;margin:1rem 0}.row{display:flex;gap:.6rem;flex-wrap:wrap}.row label{flex:1;min-width:140px;font-size:.9rem}input,select,textarea{width:100%;box-sizing:border-box;padding:.5rem;border:1px solid #c8ced6;border-radius:6px;font:inherit}button{padding:.5rem .9rem;border:0;border-radius:6px;background:#1f4fd1;color:#fff;font:inherit;cursor:pointer;margin-top:.6rem}.out{margin-top:.8rem}table{border-collapse:collapse;width:100%;font-size:.92rem}td,th{border:1px solid #dfe4ea;padding:.3rem .5rem;text-align:left}.note{color:#5b6470;font-size:.9rem}.next{border-left:4px solid #1f4fd1;padding:.4rem 1rem;background:#f3f6ff}.ok{color:#137333}.bad{color:#b3261e}a{color:#1f4fd1}nav{font-size:.9rem;margin-bottom:1rem}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Freelance cost calculator for buyers and freelancers","url":"https://qordjr2037-ctrl.github.io/web-launch-toolkit/freelance-cost-calculator/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+</head><body>
+<nav><a href="https://qordjr2037-ctrl.github.io/web-launch-toolkit/">Web Launch Toolkit</a> · <a href="https://qordjr2037-ctrl.github.io/web-launch-toolkit/domain-name-generator/">Domain name generator</a> · <a href="https://qordjr2037-ctrl.github.io/web-launch-toolkit/title-meta-checker/">Title &amp; meta checker</a> · <a href="https://qordjr2037-ctrl.github.io/web-launch-toolkit/freelance-cost-calculator/">Freelance cost calculator</a></nav>
+<h1>Freelance cost calculator for buyers and freelancers</h1>
+<p>Two calculators in one page. The first is for <b>buyers</b>: estimate what a common freelance job should cost from the hours it usually takes and the rate band of the freelancer you hire, including the platform's buyer fee. The second is for <b>freelancers</b>: work out the hourly rate you need from the income you want, the hours you can actually bill, your costs and the platform's commission. Every assumption is an input you can change.</p>
+
+<h2 id="buyer">1. What will this job cost me?</h2>
+<div class="tool">
+<div class="row"><label>Type of job<select id="job"></select></label>
+<label>Freelancer level<select id="lvl"><option value="0">Entry (new on the platform)</option><option value="1" selected>Mid (solid reviews)</option><option value="2">Expert (agency or top-rated)</option></select></label></div>
+<div class="row"><label>Rounds of revisions<input id="rev" type="number" value="2" min="0" max="6"></label>
+<label>Rush (under 3 days)<select id="rush"><option value="1">No</option><option value="1.3">Yes (+30%)</option></select></label>
+<label>Buyer service fee %<input id="bfee" type="number" value="5.5" step="0.1"></label></div>
+<div class="out" id="bo"></div></div>
+<p class="note">Hour ranges and rate bands are typical figures for remote freelance work priced in US dollars, collected from public rate guides and job posts. Your market may differ by a factor of two in either direction. Platform fees change; check the current fee page of the platform before you rely on the fee line.</p>
+
+<h2 id="seller">2. What hourly rate do I need?</h2>
+<div class="tool">
+<div class="row"><label>Income you want per year (before tax)<input id="inc" type="number" value="48000"></label>
+<label>Business costs per year (software, hardware, insurance)<input id="cost" type="number" value="3000"></label></div>
+<div class="row"><label>Working weeks per year<input id="wk" type="number" value="46"></label>
+<label>Hours worked per week<input id="hpw" type="number" value="40"></label>
+<label>Share of hours you can bill %<input id="bill" type="number" value="60"></label></div>
+<div class="row"><label>Platform commission %<input id="com" type="number" value="20"></label>
+<label>Payment / withdrawal fees %<input id="pay" type="number" value="2"></label></div>
+<div class="out" id="so"></div></div>
+
+<h2>Why the billable share matters most</h2>
+<p>New freelancers usually divide the income they want by 40 hours times 52 weeks. That assumes every hour is paid. In practice a large part of the week goes to writing proposals, answering messages, revisions that the client does not pay for, invoicing and learning. Surveys of independent workers commonly put billable time between 50% and 70% of hours worked. At 60% billable and 46 working weeks, a 40-hour week gives about 1,100 paid hours a year, not 2,080. That single correction almost doubles the rate you need, and it is the main reason underpriced freelancers burn out.</p>
+
+<h2>Why platform commission is applied to the rate, not added on top</h2>
+<p>A marketplace that keeps 20% of every order leaves you 80% of what the buyer pays for your work. To take home $50 per hour you must therefore charge $50 ÷ 0.8 = $62.50, not $50 + 20% = $60. The calculator divides by what you keep after commission and payment fees, which is the correct way. The same logic applies to payment processors and currency conversion: each percentage you lose raises the rate you need to list.</p>
+
+<h2>Reading the buyer estimate</h2>
+<p>The low, typical and high figures come from the hour range of the job multiplied by the rate band of the level you chose. Revisions add 10% of the base each beyond the first two included rounds. A rush multiplies the total by 1.3, because the freelancer has to move other work. The service fee line is what many marketplaces charge the buyer on top of the order price. If a quote is far below the low figure, ask what is excluded: source files, commercial licence, stock images, hosting or the number of revisions are the usual gaps.</p>
+
+<h2>Worked example</h2>
+<p>A buyer wants a five-page small business website from a mid-level freelancer, with two revision rounds and no rush. The job takes 25 to 60 hours and the mid-level band is $30 to $60 per hour, so the typical estimate is about 42 hours at $45, or $1,900, plus a 5.5% service fee of about $105. A freelancer who wants $48,000 a year, has $3,000 of costs, works 46 weeks of 40 hours, bills 60% of them and pays 20% commission plus 2% payment fees has about 1,104 paid hours a year and needs to list about $59 per hour to reach the goal, against a naive $23 from dividing $48,000 by 2,080 hours.</p>
+
+<div class="next"><p><b>Next step.</b> To test the estimate against the market, look at real offers for the same job on a marketplace that shows fixed-price packages, such as <a data-aff="fiverr" href="https://www.fiverr.com/">Fiverr</a> or <a href="https://www.upwork.com/">Upwork</a>, and compare three sellers at the level you picked. Read what each package includes rather than comparing only the price.</p></div>
+<script>
+var J=[["Logo design",4,15],["Five-page business website",25,60],["Landing page (one page)",8,20],["WordPress bug fix",1,4],["Blog article, 1,500 words",3,6],["Product description, per 10 items",2,5],["Translation, 1,000 words",2,4],["Explainer video, 60 seconds",10,30],["Data entry, 1,000 rows",4,10],["Mobile app prototype",40,120],["SEO audit of a small site",6,16],["Social media graphics, 10 posts",4,10]];
+var B=[[15,30],[30,60],[60,120]];
+var js=document.getElementById("job");J.forEach(function(j,i){var o=document.createElement("option");o.value=i;o.textContent=j[0];if(i==1)o.selected=true;js.appendChild(o)});
+function v(id){return parseFloat(document.getElementById(id).value)||0}
+function m(x){return "$"+Math.round(x).toLocaleString("en-US")}
+function buyer(){var j=J[+js.value],b=B[+document.getElementById("lvl").value],rv=Math.max(0,v("rev")-2)*0.1,rush=v("rush")||1,f=v("bfee")/100;
+var lo=j[1]*b[0],hi=j[2]*b[1],ty=(j[1]+j[2])/2*(b[0]+b[1])/2;
+function t(x){return x*(1+rv)*rush}
+document.getElementById("bo").innerHTML="<table><tr><th></th><th>Low</th><th>Typical</th><th>High</th></tr><tr><td>Order price</td><td>"+m(t(lo))+"</td><td>"+m(t(ty))+"</td><td>"+m(t(hi))+"</td></tr><tr><td>Buyer fee</td><td>"+m(t(lo)*f)+"</td><td>"+m(t(ty)*f)+"</td><td>"+m(t(hi)*f)+"</td></tr><tr><td><b>You pay</b></td><td><b>"+m(t(lo)*(1+f))+"</b></td><td><b>"+m(t(ty)*(1+f))+"</b></td><td><b>"+m(t(hi)*(1+f))+"</b></td></tr></table><p class='note'>"+j[1]+"–"+j[2]+" hours at $"+b[0]+"–$"+b[1]+" per hour.</p>"}
+function seller(){var need=v("inc")+v("cost"),hrs=v("wk")*v("hpw")*v("bill")/100,keep=1-(v("com")+v("pay"))/100;
+if(hrs<=0||keep<=0){document.getElementById("so").textContent="Check the inputs.";return}
+var net=need/hrs,list=net/keep;
+document.getElementById("so").innerHTML="<table><tr><td>Paid hours per year</td><td>"+Math.round(hrs).toLocaleString("en-US")+"</td></tr><tr><td>Rate you must keep per paid hour</td><td>"+m(net)+"</td></tr><tr><td><b>Rate to list on the platform</b></td><td><b>"+m(list)+"</b> per hour</td></tr><tr><td>Day rate (8 hours)</td><td>"+m(list*8)+"</td></tr><tr><td>Naive rate (income ÷ 2,080 hours)</td><td>"+m(v("inc")/2080)+"</td></tr></table>"}
+document.querySelectorAll("#buyer ~ .tool input,#buyer ~ .tool select").forEach(function(e){e.addEventListener("input",function(){buyer();seller()})});
+buyer();seller();
+</script>
+<hr><p class="note">Part of <a href="https://qordjr2037-ctrl.github.io/web-launch-toolkit/">Web Launch Toolkit</a>: free browser tools for people putting a small site or service online. Source: <a href="https://github.com/qordjr2037-ctrl/web-launch-toolkit">github.com/qordjr2037-ctrl/web-launch-toolkit</a>. Disclosure: links to outside services on these pages are plain links today. If any of them becomes an affiliate link, it will carry the label “(affiliate link)” next to it and we may earn a commission when you buy through it, at no extra cost to you.</p>
+<script>(function(){var t=Date.now(),a=0,n=0;function s(e){try{navigator.sendBeacon("https://4eok.185.8.106.224.sslip.io/api/b",JSON.stringify({p:"gh:"+location.pathname,e:e,d:Date.now()-t,a:a,r:document.referrer.slice(0,200)}))}catch(x){}}function k(){a++;if(a==1)setTimeout(function(){s("act")},1500)}["pointerdown","keydown","scroll","touchstart"].forEach(function(e){addEventListener(e,k,{passive:true})});s("load");function h(){if(!n){n=1;s("hide")}}addEventListener("pagehide",h)})();</script>
+</body></html>

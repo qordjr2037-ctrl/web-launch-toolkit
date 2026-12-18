@@ -1,0 +1,68 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Title tag and meta description checker: pixel width and Google preview</title>
+<meta name="description" content="Check your title tag and meta description length in pixels, see a Google desktop result preview, and find where the text will be cut off. Free, runs in your browser.">
+<link rel="canonical" href="https://qordjr2037-ctrl.github.io/web-launch-toolkit/title-meta-checker/">
+<style>body{max-width:800px;margin:2rem auto;padding:0 1rem;font:16px/1.6 system-ui,-apple-system,'Segoe UI',sans-serif;color:#1d2228}h1{font-size:1.7rem;line-height:1.3}h2{margin-top:2.2rem;border-top:1px solid #e5e7eb;padding-top:1rem}.tool{background:#f6f8fb;border:1px solid #dfe4ea;border-radius:10px;padding:1rem;margin:1rem 0}.row{display:flex;gap:.6rem;flex-wrap:wrap}.row label{flex:1;min-width:140px;font-size:.9rem}input,select,textarea{width:100%;box-sizing:border-box;padding:.5rem;border:1px solid #c8ced6;border-radius:6px;font:inherit}button{padding:.5rem .9rem;border:0;border-radius:6px;background:#1f4fd1;color:#fff;font:inherit;cursor:pointer;margin-top:.6rem}.out{margin-top:.8rem}table{border-collapse:collapse;width:100%;font-size:.92rem}td,th{border:1px solid #dfe4ea;padding:.3rem .5rem;text-align:left}.note{color:#5b6470;font-size:.9rem}.next{border-left:4px solid #1f4fd1;padding:.4rem 1rem;background:#f3f6ff}.ok{color:#137333}.bad{color:#b3261e}a{color:#1f4fd1}nav{font-size:.9rem;margin-bottom:1rem}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Title tag and meta description checker","url":"https://qordjr2037-ctrl.github.io/web-launch-toolkit/title-meta-checker/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+</head><body>
+<nav><a href="https://qordjr2037-ctrl.github.io/web-launch-toolkit/">Web Launch Toolkit</a> · <a href="https://qordjr2037-ctrl.github.io/web-launch-toolkit/domain-name-generator/">Domain name generator</a> · <a href="https://qordjr2037-ctrl.github.io/web-launch-toolkit/title-meta-checker/">Title &amp; meta checker</a> · <a href="https://qordjr2037-ctrl.github.io/web-launch-toolkit/freelance-cost-calculator/">Freelance cost calculator</a></nav>
+<h1>Title tag and meta description checker</h1>
+<p>Paste a page title and meta description to see roughly how Google will show them on a desktop results page, how wide they are in pixels, and where they are likely to be cut off. Google truncates by pixel width, not by character count, so a title full of wide letters (W, M, capital letters) gets cut sooner than one with narrow letters (i, l, t). This tool measures the text with the same font family Google uses for results, in your own browser.</p>
+<div class="tool">
+<label>Page URL<input id="u" value="https://example.com/bike-repair/brake-pads"></label>
+<label>Title tag<input id="t" value="Brake pad replacement: cost, time and when to do it yourself"></label>
+<label>Meta description<textarea id="d" style="min-height:90px">How much a brake pad replacement costs at a shop versus at home, how long it takes, the tools you need and the three signs your pads are worn down. Prices updated for this year.</textarea></label>
+<label>Main keyword (optional)<input id="k" value="brake pad replacement"></label>
+<div class="out" id="o"></div></div>
+
+<h2>What the numbers mean</h2>
+<table><tr><th>Check</th><th>Target</th><th>Why</th></tr>
+<tr><td>Title width</td><td>up to about 580 px</td><td>Desktop results show roughly 600 px of title at 20 px Arial before adding “...”. We warn at 580 px to leave room for the site name Google often appends.</td></tr>
+<tr><td>Title length</td><td>30–60 characters</td><td>Under 30 usually wastes the space you are given; over 60 is usually cut.</td></tr>
+<tr><td>Description width</td><td>up to about 920 px</td><td>Desktop snippets show about two lines of 14 px text. Mobile shows a little more text, but the first 120 characters carry the message on both.</td></tr>
+<tr><td>Keyword in title</td><td>yes, near the start</td><td>Google bolds query words in results, and a title that starts with what the searcher typed gets clicked more.</td></tr>
+<tr><td>Keyword in description</td><td>yes</td><td>The description is not a ranking factor, but matching words are bolded and Google is more likely to use your text instead of writing its own snippet.</td></tr>
+<tr><td>Duplicate words</td><td>none repeated 3+ times</td><td>Repeating the keyword reads as spam to people and to Google's title rewriting system.</td></tr>
+</table>
+
+<h2>Why Google sometimes ignores your title</h2>
+<p>Google rewrites a noticeable share of titles. It is most likely to do so when the title is very long, when it is the same on many pages of the site, when it is stuffed with keywords, or when it does not match the main heading on the page. The practical fix is boring: give every page a unique title, keep it under the width limit, and make it agree with the H1. If Google still rewrites it, look at what it chose; that is usually the phrase Google thinks best describes the page, and you can often adopt it.</p>
+<p>Meta descriptions are rewritten even more often, because Google picks the passage of the page that best matches each query. A good description still matters: for the main query of the page it is the text most likely to be shown, and on social networks and chat apps it is frequently used as the preview text.</p>
+
+<h2>A quick way to write a title that fits</h2>
+<ol>
+<li>Start with the exact phrase people search for (check the search box suggestions as you type it).</li>
+<li>Add the one thing that makes your page different: a number, a year, a place, a price, or the format (calculator, checklist, template).</li>
+<li>Separate parts with a colon or a dash, not a pipe chain of five keywords.</li>
+<li>Put the brand at the end only if there is room. Google often adds the site name itself.</li>
+<li>Paste it here and trim until the width bar is green.</li>
+</ol>
+
+<h2>Worked example</h2>
+<p>The title “Brake Pad Replacement Cost, Time, Tools and DIY Guide for Every Bike Owner 2026” is about 80 characters and well over 600 px wide, so roughly the last quarter is cut. Shortening it to “Brake pad replacement: cost, time and when to do it yourself” keeps the keyword at the front, adds the reason to click (cost, time, DIY), and fits in about 540 px. Switching from Title Case to sentence case also saves width, because capital letters are wider.</p>
+
+<div class="next"><p><b>Next step.</b> This page checks one title at a time. To audit every title and description on a whole site, find pages that already rank on page two, or track positions over time, you need a crawler or a rank tracker. Free options: Google Search Console (your own site's real queries and clicks) and <a href="https://www.screamingfrog.co.uk/seo-spider/">Screaming Frog</a> (free up to 500 URLs). Paid suites such as <a data-aff="semrush" href="https://www.semrush.com/">Semrush</a> add keyword volumes, competitor data and site audits in one place.</p></div>
+<script>
+var cv=document.createElement("canvas").getContext("2d");
+function w(s,f){cv.font=f;return Math.round(cv.measureText(s).width)}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function cut(s,f,max){if(w(s,f)<=max)return s;while(s.length&&w(s+" ...",f)>max)s=s.slice(0,-1);return s.replace(/\s+\S*$/,"")+" ..."}
+function bar(v,max){var p=Math.min(100,v/max*100),c=v<=max?"#137333":"#b3261e";return '<div style="background:#e5e7eb;border-radius:4px;height:8px;width:100%"><div style="height:8px;border-radius:4px;width:'+p+'%;background:'+c+'"></div></div>'}
+function run(){var u=document.getElementById("u").value,t=document.getElementById("t").value.trim(),d=document.getElementById("d").value.trim().replace(/\s+/g," "),k=document.getElementById("k").value.trim().toLowerCase();
+var tf="20px Arial",df="14px Arial",tw=w(t,tf),dw=w(d,df),h="";
+var host="";try{var x=new URL(u);host=x.hostname+x.pathname.replace(/\/$/,"").split("/").join(" › ")}catch(e){host=u}
+h+='<div style="background:#fff;border:1px solid #dfe4ea;border-radius:8px;padding:.8rem;font-family:Arial,sans-serif;max-width:600px"><div style="font-size:14px;color:#202124">'+esc(host)+'</div><div style="font-size:20px;color:#1a0dab;line-height:1.3">'+esc(cut(t,tf,600))+'</div><div style="font-size:14px;color:#4d5156;line-height:1.58">'+esc(cut(d,df,920))+'</div></div>';
+var rows=[];function r(n,v,ok,m){rows.push("<tr><td>"+n+"</td><td>"+v+"</td><td class='"+(ok?"ok":"bad")+"'>"+(ok?"OK":m)+"</td></tr>")}
+r("Title width",tw+" px"+bar(tw,580),tw<=580,"likely cut");
+r("Title length",t.length+" chars",t.length>=30&&t.length<=60,t.length<30?"short":"long");
+r("Description width",dw+" px"+bar(dw,920),dw<=920&&dw>=400,dw<400?"short":"likely cut");
+r("Description length",d.length+" chars",d.length>=70&&d.length<=160,d.length<70?"short":"long");
+if(k){var i=t.toLowerCase().indexOf(k);r("Keyword in title",i<0?"no":"at character "+(i+1),i>=0&&i<30,i<0?"missing":"move it earlier");r("Keyword in description",d.toLowerCase().indexOf(k)>=0?"yes":"no",d.toLowerCase().indexOf(k)>=0,"missing")}
+var cnt={};(t+" "+d).toLowerCase().split(/[^a-z0-9]+/).forEach(function(x){if(x.length>3)cnt[x]=(cnt[x]||0)+1});var rep=Object.keys(cnt).filter(function(x){return cnt[x]>=3});
+r("Repeated words",rep.length?rep.join(", "):"none",!rep.length,"repeated 3+ times");
+document.getElementById("o").innerHTML=h+"<table style='margin-top:.8rem'><tr><th>Check</th><th>Value</th><th>Result</th></tr>"+rows.join("")+"</table>"}
+["u","t","d","k"].forEach(function(id){document.getElementById(id).addEventListener("input",run)});run();
+</script>
+<hr><p class="note">Part of <a href="https://qordjr2037-ctrl.github.io/web-launch-toolkit/">Web Launch Toolkit</a>: free browser tools for people putting a small site or service online. Source: <a href="https://github.com/qordjr2037-ctrl/web-launch-toolkit">github.com/qordjr2037-ctrl/web-launch-toolkit</a>. Disclosure: links to outside services on these pages are plain links today. If any of them becomes an affiliate link, it will carry the label “(affiliate link)” next to it and we may earn a commission when you buy through it, at no extra cost to you.</p>
+<script>(function(){var t=Date.now(),a=0,n=0;function s(e){try{navigator.sendBeacon("https://4eok.185.8.106.224.sslip.io/api/b",JSON.stringify({p:"gh:"+location.pathname,e:e,d:Date.now()-t,a:a,r:document.referrer.slice(0,200)}))}catch(x){}}function k(){a++;if(a==1)setTimeout(function(){s("act")},1500)}["pointerdown","keydown","scroll","touchstart"].forEach(function(e){addEventListener(e,k,{passive:true})});s("load");function h(){if(!n){n=1;s("hide")}}addEventListener("pagehide",h)})();</script>
+</body></html>

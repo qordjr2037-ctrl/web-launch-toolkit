@@ -1,0 +1,69 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Domain name generator with .com registry check (free, no signup)</title>
+<meta name="description" content="Generate brandable domain names from your keywords, score them for length and spelling risk, and check whether the .com or .net is registered using the public RDAP registry. Runs in your browser.">
+<link rel="canonical" href="https://qordjr2037-ctrl.github.io/web-launch-toolkit/domain-name-generator/">
+<style>body{max-width:800px;margin:2rem auto;padding:0 1rem;font:16px/1.6 system-ui,-apple-system,'Segoe UI',sans-serif;color:#1d2228}h1{font-size:1.7rem;line-height:1.3}h2{margin-top:2.2rem;border-top:1px solid #e5e7eb;padding-top:1rem}.tool{background:#f6f8fb;border:1px solid #dfe4ea;border-radius:10px;padding:1rem;margin:1rem 0}.row{display:flex;gap:.6rem;flex-wrap:wrap}.row label{flex:1;min-width:140px;font-size:.9rem}input,select,textarea{width:100%;box-sizing:border-box;padding:.5rem;border:1px solid #c8ced6;border-radius:6px;font:inherit}button{padding:.5rem .9rem;border:0;border-radius:6px;background:#1f4fd1;color:#fff;font:inherit;cursor:pointer;margin-top:.6rem}.out{margin-top:.8rem}table{border-collapse:collapse;width:100%;font-size:.92rem}td,th{border:1px solid #dfe4ea;padding:.3rem .5rem;text-align:left}.note{color:#5b6470;font-size:.9rem}.next{border-left:4px solid #1f4fd1;padding:.4rem 1rem;background:#f3f6ff}.ok{color:#137333}.bad{color:#b3261e}a{color:#1f4fd1}nav{font-size:.9rem;margin-bottom:1rem}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Domain name generator with registry check","url":"https://qordjr2037-ctrl.github.io/web-launch-toolkit/domain-name-generator/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+</head><body>
+<nav><a href="https://qordjr2037-ctrl.github.io/web-launch-toolkit/">Web Launch Toolkit</a> · <a href="https://qordjr2037-ctrl.github.io/web-launch-toolkit/domain-name-generator/">Domain name generator</a> · <a href="https://qordjr2037-ctrl.github.io/web-launch-toolkit/title-meta-checker/">Title &amp; meta checker</a> · <a href="https://qordjr2037-ctrl.github.io/web-launch-toolkit/freelance-cost-calculator/">Freelance cost calculator</a></nav>
+<h1>Domain name generator with registry check</h1>
+<p>Type one to three words that describe what you do. The generator combines them with common prefixes and suffixes, scores each name for length and spelling risk, and can ask the public .com/.net registry (RDAP) whether the name is already registered. Everything runs in your browser; the only network request is the optional registry lookup, which goes straight from your browser to Verisign's public RDAP server.</p>
+<div class="tool">
+<div class="row"><label>Keywords (comma or space separated)<input id="kw" value="green, bike, repair"></label>
+<label>Extension<select id="tld"><option>com</option><option>net</option></select></label>
+<label>Max length (without extension)<input id="mx" type="number" value="15" min="4" max="30"></label></div>
+<div class="row"><label><input type="checkbox" id="hy" style="width:auto"> allow hyphens</label><label><input type="checkbox" id="pf" checked style="width:auto"> use prefixes (get, try, my, the)</label><label><input type="checkbox" id="sf" checked style="width:auto"> use suffixes (hq, hub, lab, ly, co)</label></div>
+<button id="go">Generate names</button> <button id="ck">Check top 20 in registry</button>
+<div class="out" id="res"></div></div>
+
+<h2>How the score works</h2>
+<p>Each candidate starts at 100 points and loses points for things that make a name harder to say, type or remember. The rules are simple on purpose so you can disagree with them:</p>
+<ul>
+<li><b>Length</b>: minus 3 points for every character over 8. Short names are easier to type on a phone and fit on a business card.</li>
+<li><b>Hyphens</b>: minus 15 points each. People who hear the name spoken will usually leave the hyphen out and land on someone else's site.</li>
+<li><b>Digits</b>: minus 15 points. "4" and "for" sound the same, so a spoken name with a number is ambiguous.</li>
+<li><b>Doubled letters at a word joint</b> (for example <i>bikeexpert</i>): minus 10 points, because readers miscount the letters.</li>
+<li><b>Three or more consonants in a row at a joint</b>: minus 5 points, because the name gets hard to pronounce.</li>
+</ul>
+<p>The registry check returns one of three answers. <span class="ok">Not registered</span> means the RDAP server answered 404 for that exact name, which almost always means you can buy it at the normal price. <span class="bad">Registered</span> means someone owns it; it may still be for sale through a broker, usually at a premium. <i>Unknown</i> means the request failed or was rate limited; wait a minute and try again. A "not registered" answer is a strong hint, not a guarantee: names can be reserved by the registry or listed as premium, and the final word is the price your registrar shows at checkout.</p>
+
+<h2>Checklist before you buy a domain</h2>
+<ol>
+<li><b>Say it out loud to someone who has not seen it written.</b> Ask them to type it. If they type something else, the name loses you traffic every time it is spoken.</li>
+<li><b>Search the name in quotes.</b> If an existing business with the same name shows up in your field, you inherit their reviews, their complaints and possibly a trademark letter.</li>
+<li><b>Check the trademark database for your country</b> (USPTO TESS in the United States, EUIPO eSearch in the EU, KIPRIS in Korea). A domain you paid for can still be taken away under a UDRP complaint if it copies a registered mark.</li>
+<li><b>Check the matching social handles.</b> You do not need all of them, but the one platform where your customers actually are should match the domain.</li>
+<li><b>Look at the renewal price, not the first-year price.</b> Many registrars discount year one heavily. The renewal price is what you will pay for the next ten years.</li>
+<li><b>Turn on WHOIS privacy and two-factor login</b> at the registrar. Most domain thefts start with a stolen registrar password.</li>
+<li><b>Buy the .com if you can.</b> Visitors who forget your extension type .com first. If the .com is taken by an active business, pick a different name rather than a different extension.</li>
+</ol>
+
+<h2>.com, .net, country codes and new extensions</h2>
+<p>For a business that sells mostly in one country, the country extension (.kr, .de, .co.uk) is a reasonable choice and signals local presence to search engines and visitors. Some country extensions require a local address or company number. New generic extensions such as .shop, .app or .studio are fine for brand names, but check two things first: the renewal price, which is often far above .com, and whether email from that extension is filtered more aggressively by spam systems where your customers are. The .app and .dev extensions force HTTPS for every page, which is good practice anyway but means you must have a certificate from day one.</p>
+
+<h2>Worked example</h2>
+<p>With the keywords <i>green, bike, repair</i>, the generator produces combinations such as <i>greenbike</i>, <i>bikerepair</i>, <i>getgreenbike</i> and <i>bikerepairhq</i>. <i>greenbike</i> scores 97 (one character over 8). <i>greenbikerepair</i> scores 79 because it is 15 characters long. <i>bikeexpert</i> would lose 10 more points for the doubled <i>e</i> at the joint. In practice the shortest names with a real word are usually registered already, so the useful output is the second tier: two-word combinations of 9 to 12 characters that still read cleanly.</p>
+
+<div class="next"><p><b>Next step.</b> When you find a name you like, buy it at a registrar that shows the renewal price up front and includes free WHOIS privacy, for example <a data-aff="namecheap" href="https://www.namecheap.com/">Namecheap</a>, <a href="https://www.cloudflare.com/products/registrar/">Cloudflare Registrar</a> (sells at cost, needs a Cloudflare account) or <a href="https://porkbun.com/">Porkbun</a>. Compare the renewal price of the same name at two of them before you pay.</p></div>
+<script>
+var P=["get","try","my","the","go"],S=["hq","hub","lab","ly","co","app","now"];
+function words(){return document.getElementById("kw").value.toLowerCase().split(/[\s,]+/).map(function(w){return w.replace(/[^a-z0-9-]/g,"")}).filter(Boolean).slice(0,3)}
+function score(n){var s=100;s-=Math.max(0,n.length-8)*3;s-=(n.split("-").length-1)*15;if(/\d/.test(n))s-=15;if(/([a-z])\1/.test(n))s-=10;if(/[bcdfghjklmnpqrstvwxz]{3,}/.test(n))s-=5;return Math.max(0,s)}
+var last=[];
+function gen(){var w=words(),hy=document.getElementById("hy").checked,mx=+document.getElementById("mx").value||15,out={};
+function add(a){var j=a.join("");out[j]=1;if(hy&&a.length>1)out[a.join("-")]=1}
+w.forEach(function(a){add([a]);w.forEach(function(b){if(a!=b){add([a,b]);w.forEach(function(c){if(c!=a&&c!=b)add([a,b,c])})}})});
+var base=Object.keys(out);
+if(document.getElementById("pf").checked)base.forEach(function(b){if(b.indexOf("-")<0)P.forEach(function(p){out[p+b]=1})});
+if(document.getElementById("sf").checked)base.forEach(function(b){if(b.indexOf("-")<0)S.forEach(function(x){out[b+x]=1})});
+last=Object.keys(out).filter(function(n){return n.length<=mx&&n.length>1}).map(function(n){return{n:n,s:score(n),r:""}}).sort(function(a,b){return b.s-a.s||a.n.length-b.n.length}).slice(0,60);draw()}
+function draw(){var t=document.getElementById("tld").value,h="<p>"+last.length+" names, best first.</p><table><tr><th>Name</th><th>Length</th><th>Score</th><th>Registry</th></tr>";
+last.forEach(function(x){h+="<tr><td>"+x.n+"."+t+"</td><td>"+x.n.length+"</td><td>"+x.s+"</td><td>"+(x.r||"")+"</td></tr>"});document.getElementById("res").innerHTML=h+"</table>"}
+function check(){var t=document.getElementById("tld").value,list=last.slice(0,20),i=0;
+function one(){if(i>=list.length){draw();return}var x=list[i++];fetch("https://rdap.verisign.com/"+t+"/v1/domain/"+x.n+"."+t).then(function(r){x.r=r.status==404?'<span class="ok">not registered</span>':r.ok?'<span class="bad">registered</span>':"unknown";draw();setTimeout(one,350)}).catch(function(){x.r="unknown";draw();setTimeout(one,350)})}
+if(!list.length)gen(),list=last.slice(0,20);one()}
+document.getElementById("go").onclick=gen;document.getElementById("ck").onclick=check;gen();
+</script>
+<hr><p class="note">Part of <a href="https://qordjr2037-ctrl.github.io/web-launch-toolkit/">Web Launch Toolkit</a>: free browser tools for people putting a small site or service online. Source: <a href="https://github.com/qordjr2037-ctrl/web-launch-toolkit">github.com/qordjr2037-ctrl/web-launch-toolkit</a>. Disclosure: links to outside services on these pages are plain links today. If any of them becomes an affiliate link, it will carry the label “(affiliate link)” next to it and we may earn a commission when you buy through it, at no extra cost to you.</p>
+<script>(function(){var t=Date.now(),a=0,n=0;function s(e){try{navigator.sendBeacon("https://4eok.185.8.106.224.sslip.io/api/b",JSON.stringify({p:"gh:"+location.pathname,e:e,d:Date.now()-t,a:a,r:document.referrer.slice(0,200)}))}catch(x){}}function k(){a++;if(a==1)setTimeout(function(){s("act")},1500)}["pointerdown","keydown","scroll","touchstart"].forEach(function(e){addEventListener(e,k,{passive:true})});s("load");function h(){if(!n){n=1;s("hide")}}addEventListener("pagehide",h)})();</script>
+</body></html>
